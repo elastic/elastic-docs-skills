@@ -39,7 +39,7 @@ On an Agent Builder-only connector, recommend `_(API only)_` on every `isTool: f
 Standard note, when the page has no explanation yet:
 
 ```markdown
-This connector is currently available in **Agent Builder** only. Workflow support is planned for a future release. Actions marked _(API only)_ aren't available to agents yet. You can run them with the [Run a connector](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-actions-connector-id-execute) API.
+This connector is currently available in **Agent Builder** only. Actions marked _(API only)_ aren't available to agents yet. You can run them with the [Run a connector](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-actions-connector-id-execute) API.
 ```
 
 If the page already explains the marker in its own words, keep the author's wording and only swap the marker.
@@ -54,7 +54,7 @@ Also swap the marker in any other sentence that uses it. A summary table marker 
 
 Other rules:
 
-- Keep "Workflow support is planned for a future release." It's the only future-looking sentence the pages allow. Don't add other promises.
+- Don't ask the author to add a forward-looking sentence such as "Workflow support is planned for a future release." If the page already has it, leave it. Specific, present-tense statements age better than promises.
 - Don't flag a description, intro, or connector-list line because it lists an API-only action next to the others. These actions will be fully supported later.
 - If the connector declares `workflows`, there's nothing to mark. The test then fails on any leftover marker.
 
