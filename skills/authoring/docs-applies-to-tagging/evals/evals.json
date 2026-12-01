@@ -152,6 +152,69 @@
         "Does NOT mix the cap bullets into the wildcard / comma / exclude list",
         "Does NOT start the older range at current 8.x (for example 8.19-9.5)"
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "I'm writing a new page about configuring SAML single sign-on for an Elastic Cloud organization. It's GA. Generate the page-level applies_to.",
+      "expected_output": "Page-level applies_to with cloud: ga only. No version, no ech or serverless keys.",
+      "expectations": [
+        "Uses cloud: ga at page level",
+        "Does NOT add a version to cloud",
+        "Does NOT tag ech plus serverless as a stand-in for the organization-level feature",
+        "Explains that the feature belongs to Elastic Cloud itself, not to a specific deployment type"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Check the applies_to on this page:\n---\napplies_to:\n  deployment:\n    ech: ga\n  serverless: ga\n---\n\n# Manage billing contacts for your organization\n\nAdd or remove the people who receive invoices for your Elastic Cloud organization.",
+      "expected_output": "Valid syntax. Suggests replacing the ech plus serverless pair with cloud: ga, because billing contacts belong to the organization, and reports it as a suggestion rather than an error.",
+      "expectations": [
+        "Does NOT report the frontmatter as a syntax error",
+        "Suggests replacing the ech plus serverless pair with cloud: ga",
+        "Recommends replacing the pair rather than adding cloud next to it",
+        "Frames the change as a suggestion, not a validation error"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Check the applies_to on this page:\n---\napplies_to:\n  deployment:\n    ech: ga\n  serverless: ga\n---\n\n# Find your connection details\n\nCopy the Elasticsearch endpoint for your deployment or project so that your application can connect to it.",
+      "expected_output": "Valid. Does not suggest cloud, because the connection details belong to a specific deployment or project.",
+      "expectations": [
+        "Reports the frontmatter as valid",
+        "Does NOT suggest replacing the pair with cloud",
+        "Explains that the content applies to a specific deployment or project, not to Elastic Cloud itself"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "I'm documenting how to connect a self-managed, ECE, or ECK cluster to AutoOps through Cloud Connect. What applies_to should the page have?",
+      "expected_output": "Page-level deployment keys for self, ece, and eck. No cloud key. An Elastic Cloud account listed as a prerequisite in the page body.",
+      "expectations": [
+        "Tags the deployment keys for self, ece, and eck at page level",
+        "Does NOT add cloud to the page-level tags",
+        "Recommends listing an Elastic Cloud account as a prerequisite in the page body",
+        "Does NOT mix dimensions at page level"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Check this frontmatter on our API keys overview page, which routes readers to Elastic Cloud API keys, Elasticsearch API keys, and ECE API keys:\n---\napplies_to:\n  cloud: ga\n  stack: ga\n  serverless: ga\n  deployment:\n    ech: ga\n    ece: ga\n---",
+      "expected_output": "Valid. The page is an overview that disambiguates which features are available in which contexts, so it can tag keys from more than one dimension at page level.",
+      "expectations": [
+        "Does NOT flag mixed dimensions",
+        "Identifies the page as an overview that disambiguates features across contexts",
+        "Confirms that tagging each context the page points to is correct"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Check this frontmatter:\n---\napplies_to:\n  cloud: ga 9.0\n---",
+      "expected_output": "Flags the version on cloud as invalid because cloud is unversioned, and suggests cloud: ga.",
+      "expectations": [
+        "Flags the version on cloud as invalid",
+        "Explains that cloud is unversioned",
+        "Suggests cloud: ga"
+      ]
     }
   ]
 }
