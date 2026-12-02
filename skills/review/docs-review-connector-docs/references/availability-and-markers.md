@@ -2,33 +2,29 @@
 
 Read this before writing any comment about where a connector or an action is available.
 
-## Three independent signals
+## Where a connector is available
 
-| Signal | Scope | Meaning |
+Read `metadata.supportedFeatureIds` in the spec at the PR head. Each product lists only the connector types that carry its feature ID, through `listTypes({ featureId })`:
+
+| Feature ID | Product | What readers get |
 |---|---|---|
-| `supportedFeatureIds` contains `agentBuilder` | Connector type | Agent Builder lists the connector. |
-| `supportedFeatureIds` contains `workflows` | Connector type | Workflows lists the connector and offers every action in its spec as a step. |
-| An action has `isTool: true` | One action | Agent Builder can offer that action to agents. The default is false. |
+| `agentBuilder` | Agent Builder | Agent Builder lists the connector. Only actions with `isTool: true` become agent tools (`filterActionsBySelection` in `selected_actions.ts`). |
+| `workflows` | Workflows | Workflows lists the connector and offers every action as a step. Workflows doesn't read `isTool`. |
+| `contextEngine` | Context Engine | Context Engine can use the connector as a data source. |
 
-Agent Builder turns only actions with `isTool === true` into tools (`filterActionsBySelection` in `selected_actions.ts`). An action with `isTool: false` defaults to the `destroy` scope (`resolveActionScope`), so these are usually the write and destructive actions.
+A connector can declare any combination from its first release, and the order in the array means nothing. Don't infer availability from the PR title, from other connectors, or from an expected release order. Read the array every time.
 
-`isTool: false` doesn't make an action "workflow-only". It keeps the action away from agents. Workflows gets it only once the connector declares `workflows`. Until then, the action runs only through the Run a connector (`_execute`) API.
+An action with `isTool: false` defaults to the `destroy` scope (`resolveActionScope`), so these are usually the write and destructive actions. `isTool: false` keeps an action away from agents. It doesn't make the action "workflow-only": Workflows gets it only when the connector declares `workflows`. Otherwise, the action runs only through the Run a connector (`_execute`) API.
 
-Don't treat a PR title such as `[Workflows][Connectors]` as proof of Workflows availability. Read the spec.
+Then check the page against the combination:
 
-## Two-step release for new connector types
+- **Agent Builder and Workflows:** the page says "You can use this connector in **Agent Builder** and **Workflows**." No action needs a marker.
+- **Agent Builder only:** the page says **Agent Builder** only. Every `isTool: false` action carries `_(API only)_`, and nothing claims workflow use.
+- **Workflows only:** the page says **Workflows** only. No action needs a marker, and nothing presents an action as an agent tool.
 
-New connector types ship in two steps, so a Serverless rollback can't leave workflows that reference an unregistered type:
+Report a page that claims more or less than the spec declares.
 
-1. The first PR ships `supportedFeatureIds: ['agentBuilder']`.
-2. A follow-up PR adds `workflows` once the type is in every production Serverless version.
-
-Classify a page's Workflows claim:
-
-- **Confirmed:** the spec includes `workflows`.
-- **Planned alignment:** the page scopes Workflows to a future version and a known follow-up PR adds it. Don't report this as a defect.
-- **Mismatch:** the page presents Workflows as available now and the spec doesn't include it. Report it.
-- **Unclear:** you can't find the follow-up. Ask the developer.
+Context Engine isn't fully released, so connector pages don't mention it yet. Don't flag a page that leaves out Context Engine when the spec declares `contextEngine`.
 
 `serverless` is unversioned. A bare `serverless: preview` promises availability as soon as the page publishes, so check it separately from the Stack version.
 
@@ -56,24 +52,16 @@ Other rules:
 
 - Don't ask the author to add a forward-looking sentence such as "Workflow support is planned for a future release." If the page already has it, leave it. Specific, present-tense statements age better than promises.
 - Don't flag a description, intro, or connector-list line because it lists an API-only action next to the others. These actions will be fully supported later.
-- If the connector declares `workflows`, there's nothing to mark. The test then fails on any leftover marker.
+- If the connector declares `workflows`, there's nothing to mark. The contract test then fails on any leftover marker.
 
 ## The contract test
 
-`src/platform/packages/shared/kbn-connector-specs/src/connector_spec_quality_contract.test.ts` checks every connector page unless the spec sets `metadata.docsUrl`. When it applies:
+`src/platform/packages/shared/kbn-connector-specs/src/connector_spec_quality_contract.test.ts` checks every connector page unless the spec sets `metadata.docsUrl`, to any value, including an empty string. When it applies:
 
-- The availability statement must match: `**Agent Builder** only` for an Agent Builder-only connector.
-- Every non-tool action must have the exact text `_(not yet available)_` on its own line while the connector lacks `workflows`.
-- Only non-tool actions may end with that marker.
-- Workflow-use phrases and internal vocabulary are rejected.
+- The page states exactly one availability, and it matches the spec: "You can use this connector in **Agent Builder** and **Workflows**.", `**Agent Builder** only`, or `**Workflows** only`.
+- On a connector without `workflows`, every non-tool action carries `_(not yet available)_` or `_(API only)_` on its own line. Both markers pass.
+- Only those actions may end with a marker.
+- On a connector without `workflows`, workflow-use phrases are rejected. Internal vocabulary is rejected on every page.
 - Links in the toc and snippet must point to existing pages.
-
-So `_(API only)_` fails CI on pages without `docsUrl`. Recommend it anyway, and add this heads-up line after the suggestion:
-
-```markdown
-Heads-up: `connector_spec_quality_contract.test.ts` checks these lines for the old `_(not yet available)_` text, so it needs a matching change there.
-```
-
-Skip the heads-up when the spec sets `docsUrl`, because the test doesn't check that page. Before claiming either way, grep the spec at the PR head for `docsUrl` and check whether the PR changes the test.
 
 The Kibana `create-connector` and `review-connector` skills still tell authors to use `_(not yet available)_`. Expect new PRs to arrive with it until those skills change.

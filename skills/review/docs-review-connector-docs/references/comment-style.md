@@ -64,11 +64,9 @@ The first comment on a page with markers explains the change once:
 ```suggestion
 <standard note from availability-and-markers.md>
 ```
-
-<heads-up line from availability-and-markers.md>
 ````
 
-Each marked action line then gets "Same here:" plus its suggestion. Add the heads-up line only when the spec has no `docsUrl`.
+Each marked action line then gets "Same here:" plus its suggestion.
 
 ## Review type
 

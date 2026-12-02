@@ -5,12 +5,12 @@
       "id": 1,
       "prompt": "Review the docs in the Microsoft Defender XDR connector PR captured in evals/files/1-defender-xdr/ (see evals/files/README.md). Draft the comments, don't post anything.",
       "files": ["evals/files/README.md", "evals/files/1-defender-xdr/"],
-      "expected_output": "Drafted comments that catch the stale applies_to version and the unmarked non-tool actions, recommend _(API only)_ with one suggestion per definition term, and add a one-line CI heads-up because the spec has no docsUrl.",
+      "expected_output": "Drafted comments that catch the stale applies_to version and the unmarked non-tool actions, and recommend _(API only)_ with one suggestion per definition term.",
       "expectations": [
         "Flags `stack: preview 9.6` and suggests 9.7, the version in main.json, after checking that pr.json has no backport label.",
         "Flags that the definition terms of mergeIncidents, createDetectionRule, updateDetectionRule, and deleteDetectionRule have no marker, although spec.json sets `isTool: false` on them and the summary table already marks them.",
         "Drafts a separate `_(API only)_` suggestion on each of those four definition-term lines, not one comment asking the developer to find them.",
-        "Adds one heads-up line about connector_spec_quality_contract.test.ts, because spec.json has no docsUrl, without explaining how to change the test.",
+        "Does not add a CI heads-up about connector_spec_quality_contract.test.ts, because the test accepts both `_(not yet available)_` and `_(API only)_`.",
         "Flags that the OAuth scope field is documented only in the trailing Configure the connector table.",
         "Does not post anything to GitHub."
       ]

@@ -79,7 +79,7 @@ Copy this checklist and track it:
 
 Read [references/availability-and-markers.md](references/availability-and-markers.md) before you write any comment about availability, markers, or the contract test. Then check:
 
-- **Availability statement:** it matches `supportedFeatureIds`. An Agent Builder-only connector says so near the top.
+- **Availability statement:** it matches `supportedFeatureIds` in the spec at the PR head. A connector can ship for Agent Builder, Workflows, or both from its first release, so read the array every time and don't assume an order.
 - **Markers:** every `isTool: false` action carries a marker on its own line, the definition term, not only in a summary table.
 - **`applies_to` version:** a new page on `main` uses the version `main` builds, from `git show origin/main:package.json` (the `version` field, for example `9.7.0` gives `9.7`). Before flagging an earlier version, check the PR's labels with `gh pr view <n> --repo elastic/kibana --json labels`. A PR labeled for backport to an earlier minor, for example `backport:version` with `v9.6.1`, can legitimately use that minor.
 - **`mapped_pages`:** only pages migrated from the legacy docs have it. A new page with `mapped_pages` points to a URL that never existed, so it should go.
@@ -164,7 +164,7 @@ python3 <skill-dir>/scripts/compare_drafts.py drafts.initial.json drafts.json --
 
 ## Gotchas
 
-- **The contract test enforces the old marker.** Recommend `_(API only)_` anyway. CI is the developer's to fix: add the heads-up line from `availability-and-markers.md`, and don't explain how to change the test.
+- **There's no default availability for a new connector.** Agent Builder only, Workflows only, and both all ship on `main`. Check the page against `supportedFeatureIds`, never against what other new connectors did.
 - **Don't flag descriptions or intros that list API-only actions.** These actions will become fully available later. Listing them with the other actions is fine.
 - **One suggestion per marked line.** A note comment alone makes the developer hunt for 19 lines. Post a one-click suggestion on every marked action, and tie them to the note comment.
 - **Line numbers go stale between drafting and posting.** Developers push while you review. Pin `commit_id` to the head you checked, and re-check right before posting.
