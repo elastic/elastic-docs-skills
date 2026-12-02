@@ -1,6 +1,6 @@
 ---
 name: docs-skill-review
-version: 1.3.2
+version: 1.4.0
 description: Review an Elastic agent skill against official documentation for accuracy, completeness, and coverage gaps. Use when a writer wants to review, audit, or validate a skill from a repository of agent skills.
 disable-model-invocation: true
 argument-hint: <path-to-skill-folder-or-SKILL.md>
@@ -59,7 +59,7 @@ Use the Elastic Docs MCP server at `https://www.elastic.co/docs/_mcp/` to find t
 
 ### Available MCP tools
 
-The server exposes six tools organized into three groups:
+The server exposes nine tools organized into four groups:
 
 **Search tools:**
 
@@ -75,6 +75,14 @@ The server exposes six tools organized into three groups:
 | `get_document_by_url` | Retrieve a specific page by URL or path. Returns title, AI summaries, headings, navigation context, and optionally the full body. |
 | `analyze_document_structure` | Analyze page structure: heading count, link count, parent pages, and AI enrichment status. |
 
+**API reference tools:**
+
+| Tool | Purpose |
+|------|---------|
+| `search_api_operations` | Search API operations by task, endpoint (for example `GET /_cluster/health`), or request/response field name. End a field name with a dot, such as `retriever.`, to list its child fields. Supports filtering by API key (`elasticsearch`, `kibana`, `logstash`) and version, and excludes deprecated operations unless asked. |
+| `get_api_operation` | Retrieve one operation by its operation id or by an endpoint, such as `GET /my-index/_search`. Returns its routes, versions, every documented parameter and request/response field, and optionally the page body. |
+| `list_api_operations` | Without an API key, list every API with its key and versions. With a key, list the API's operations by group; a large API returns its group names first, then pass `group` to list that group's operations. |
+
 **Coherence tools:**
 
 | Tool | Purpose |
@@ -87,7 +95,8 @@ The server exposes six tools organized into three groups:
 1. **`search_docs`**: run 2–3 targeted searches covering the skill's scope. Use the product name and key feature terms as queries.
 2. **`find_related_docs`**: discover related pages that might cover adjacent steps the skill should mention.
 3. **`get_document_by_url`**: fetch the full body of the 2–5 most relevant pages for detailed comparison. Request the body content, not just summaries.
-4. **`find_docs_inconsistencies`**: if the skill covers a topic that spans multiple doc pages, check for inconsistencies across those pages.
+4. **`search_api_operations`** and **`get_api_operation`**: when Phase 1 finds API claims, use these first — they read the same operation-level data the API reference pages publish, without having to guess a URL. See **API docs requirement** below.
+5. **`find_docs_inconsistencies`**: if the skill covers a topic that spans multiple doc pages, check for inconsistencies across those pages.
 
 If the skill already contains doc URLs, fetch those pages with `get_document_by_url` too — they are the skill author's own source claims and must be verified.
 
@@ -109,10 +118,10 @@ Do not flag a discrepancy between the skill and 9.x docs as an error if the skil
 
 If Phase 1 finds any API claim inventory items, you must explicitly attempt API operation-level verification, not only narrative docs.
 
-1. Run at least one API-focused search query that includes the method/path or operation name (for example, `PUT /_index_template/{name}`).
-2. Fetch up to 3 operation-level pages under `/docs/api/doc/.../operation/...` when available.
-3. Also fetch at least one narrative/reference page for behavior context.
-4. If operation pages are not retrievable via MCP after reasonable attempts:
+1. Call `search_api_operations` with the method/path or operation name (for example, `PUT /_index_template/{name}`), filtering by API key and version when known.
+2. Call `get_api_operation` for up to 3 matching operations to retrieve their parameters and request/response fields.
+3. Also fetch at least one narrative/reference page with `search_docs` and `get_document_by_url` for behavior context.
+4. If the API reference tools return no match after reasonable attempts:
    - Attempt **WebFetch** directly on the corresponding public API operation URL (for example under `/docs/api/doc/.../operation/...`) before recording a limitation.
    - Record this as an **API evidence retrieval limitation**.
    - Do NOT mark a contradiction based only on missing retrievability.
@@ -120,7 +129,7 @@ If Phase 1 finds any API claim inventory items, you must explicitly attempt API 
 
 ### Fallback: WebFetch
 
-If the MCP is unavailable, or MCP cannot retrieve specific API operation pages, construct URLs manually:
+If the MCP is unavailable, or the API reference tools cannot resolve a specific operation, construct URLs manually:
 
 1. Search `https://www.elastic.co/docs/` for the product and feature.
 2. Use **WebFetch** to retrieve page content.
