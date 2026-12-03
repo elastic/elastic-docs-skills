@@ -54,6 +54,8 @@ The canvas also reads these optional fields. The other scripts ignore them, and 
 
 ## Check
 
+Before you run the check, re-read each review summary against the drafts that are now selected. A summary that counts suggestions or names a question goes stale when the user turns a draft on or off in the canvas. Update the summary so it describes what posts.
+
 ```bash
 python3 <skill-dir>/scripts/check_drafts.py drafts.json --preview preview.md
 ```
