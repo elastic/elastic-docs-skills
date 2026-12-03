@@ -65,6 +65,7 @@ It exits non-zero when something blocks posting:
 - **HEAD MOVED:** the PR has new commits. It lists the docs files that changed. Re-read them, fix line numbers and `expect`, drop comments the new commits addressed, update `head`, and check again.
 - **OUTSIDE DIFF:** the anchor isn't on a line GitHub can comment on. Move the point to `body_extras` or to a line inside a hunk.
 - **EXPECT MISMATCH:** the target line doesn't contain `expect`. Re-anchor.
+- **DOCS SYNTAX OUTSIDE SUGGESTION:** a comment, reply, or the review summary has a substitution such as `{{kib}}`, a cross-repo link such as `docs-content://`, or an `{applies_to}` role in its own text. GitHub shows these raw. Use plain product names and full `https://www.elastic.co/docs/` URLs, and keep the syntax inside the suggestion block.
 - **AUTO-MERGE ON:** a warning. Include disabling it in the plan you show the user.
 
 `--preview` writes the exact text of every selected review, comment, and reply. Show that file, or its content, as the payload the user validates.

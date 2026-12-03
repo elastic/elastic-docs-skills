@@ -8,7 +8,7 @@ Comments post under the name of the user who runs the skill, so write in their v
 
 - **No thank-yous**, in comments or in the review summary, with one exception. On a later review where the developer applied all your earlier points, end the summary line with a short thank-you, for example "Thanks for all the changes!".
 - **One-line review summary.** Examples: "Docs LGTM overall, with a few wording suggestions." "A few wording suggestions, and one question about the scopes." Add a second sentence only for something that must change before merge. A general editorial note, from the editorial basics in `page-outline.md`, goes in its own paragraph after the summary line.
-- **AI-assisted note after the summary line, on the first review only.** The user's first review of a PR carries this paragraph, word for word, right after the summary line, so the developer knows to double-check accuracy findings with engineering. Leave it out of later reviews on the same PR, because the developer has already seen it:
+- **AI-assisted note after the summary line, on the first review only.** The user's first review of a PR carries this paragraph, word for word, right after the summary line, so the developer knows to double-check accuracy findings with engineering. Leave it out of later reviews on the same PR, because the developer has already seen it. Also leave it out when the PR only makes a small addition to an existing page, such as one new section, because the note then outweighs the review:
 
   ```markdown
   Note: this is a :robot: assisted review that focuses on content clarity and documentation standards. Findings related to accuracy of the content should be double checked by engineering.
@@ -20,6 +20,7 @@ Comments post under the name of the user who runs the skill, so write in their v
 - **Same change on many lines.** For markers, the first comment explains, and every other marked line gets "Same here:" with its suggestion. GitHub shows inline comments in line order, not in the order you draft them, so use "Same here:" only when the comment it repeats is the closest earlier one in the file. Otherwise, name it: "Same as `isolateEndpoint`:". A repeated editorial pattern, such as joining semicolons, gets one general note in the review summary with the count, not a comment per line. Inline suggestions are for the lines that need a real rewrite, and they need no comment text when the rewrite speaks for itself.
 - **An occasional emoji is fine** (🙏, 😅, `:)`), but not in every comment.
 - **Plain style.** No em dashes, no semicolons joining clauses. This also applies to the text inside suggestion blocks, because it lands on the page.
+- **Docs-builder syntax only inside suggestion blocks.** Suggestion text lands on the page, where the docs build expands it. GitHub doesn't, so in the comment text and the review summary, `{{ech}}` shows as raw braces and a `docs-content://` link goes nowhere. Write product names in plain text there, such as Elastic Cloud Hosted or Kibana, and use full `https://www.elastic.co/docs/` URLs. `check_drafts.py` blocks posting when it finds substitutions, cross-repo links, or `{applies_to}` roles outside suggestion blocks and inline code.
 - **Internal notes stay out.** The "why" field, priorities, and verification evidence are for the user, never posted.
 
 ## Real examples
@@ -70,4 +71,4 @@ Each marked action line then gets "Same here:" plus its suggestion.
 
 ## Review type
 
-Let the user pick the review type per PR. Default to **Approve** when the comments are wording and outline only, and to **Comment** when a P1 is open. If the user approves a PR with an open P1, mention it once before posting, then respect the choice.
+Let the user pick the review type per PR. Default to **Approve** unless a P1 is open, even when some comments are questions for the developer. Default to **Comment** when a P1 is open. If the user approves a PR with an open P1, mention it once before posting, then respect the choice.

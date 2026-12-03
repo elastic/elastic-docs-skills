@@ -66,16 +66,30 @@ def live_review(repo, review, viewer):
     r = posted[-1]
     # The per-review comments endpoint omits line numbers, so filter the PR's comment list instead.
     comments = [c for c in gh_list(f"repos/{repo}/pulls/{n}/comments?per_page=100") if c.get("pull_request_review_id") == r["id"]]
-    by_anchor = {(c["path"], c.get("line") or c.get("original_line")): c["body"].replace("\r\n", "\n") for c in comments}
+    # Several comments can share a line, so keep every posted body per anchor.
+    by_anchor = {}
+    for c in comments:
+        anchor = (c["path"], c.get("line") or c.get("original_line"))
+        by_anchor.setdefault(anchor, []).append(c["body"].replace("\r\n", "\n"))
     live = flatten_summary(review)
     live["event"], live["body"] = EVENTS[r["state"]], (r["body"] or "").replace("\r\n", "\n")
+    # Match unchanged bodies first, so a draft edited on GitHub can't take a sibling's body.
+    unmatched = []
     for c in live["comments"]:
-        body = by_anchor.pop((c["path"], c["line"]), None)
-        c["selected"] = body is not None
-        if body is not None:
-            c["body"] = body
-    for (path, line), body in by_anchor.items():
-        live["comments"].append({"id": f"github:{path.split('/')[-1]}:{line}", "path": path, "line": line, "body": body})
+        bodies = by_anchor.get((c["path"], c["line"]), [])
+        if c["body"] in bodies:
+            bodies.remove(c["body"])
+            c["selected"] = True
+        else:
+            unmatched.append(c)
+    for c in unmatched:
+        bodies = by_anchor.get((c["path"], c["line"]), [])
+        c["selected"] = bool(bodies)
+        if bodies:
+            c["body"] = bodies.pop(0)
+    for (path, line), bodies in by_anchor.items():
+        for body in bodies:
+            live["comments"].append({"id": f"github:{path.split('/')[-1]}:{line}", "path": path, "line": line, "body": body})
     return live
 
 

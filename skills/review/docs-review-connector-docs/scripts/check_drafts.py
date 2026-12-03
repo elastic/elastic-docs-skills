@@ -23,6 +23,7 @@ Exit code 0 when every selected draft can be posted as is, 1 otherwise.
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -42,6 +43,16 @@ from _gh import (  # noqa: E402
 )
 
 DOCS_PREFIX = "docs/"
+# GitHub renders comment text as plain Markdown, so docs-builder syntax only works inside suggestion blocks.
+FENCED_BLOCK = re.compile(r"^(`{3,}).*?^\1[ \t]*$", re.S | re.M)
+INLINE_CODE = re.compile(r"`[^`\n]+`")
+DOCS_SYNTAX = re.compile(r"\{\{[^}\n]+\}\}|\{applies_to\}|\b(?!https?://)[a-z][a-z0-9-]*://")
+
+
+def docs_syntax(text):
+    """Return the docs-builder syntax found outside fenced blocks and inline code."""
+    prose = INLINE_CODE.sub("", FENCED_BLOCK.sub("", text or ""))
+    return sorted(set(DOCS_SYNTAX.findall(prose)))
 
 
 def check_review(repo, review, viewer):
@@ -69,6 +80,9 @@ def check_review(repo, review, viewer):
         except GhError:
             docs = "unknown, the drafted commit is no longer reachable (force-push?)"
         problems.append(f"HEAD MOVED since drafting. Docs files changed: {docs}")
+    found = docs_syntax(review_body(review))
+    if found:
+        problems.append(f"DOCS SYNTAX OUTSIDE SUGGESTION in the review summary: {', '.join(found)}")
 
     files = {f["filename"]: commentable_lines(f.get("patch")) for f in gh_list(f"repos/{repo}/pulls/{n}/files?per_page=100")}
     contents = {}
@@ -88,15 +102,21 @@ def check_review(repo, review, viewer):
         target = "\n".join(contents[c["path"]][start - 1 : c["line"]])
         if c.get("expect") and c["expect"] not in target:
             problems.append(f"EXPECT MISMATCH {label}: expected {c['expect']!r}, found {target[:80]!r}")
+        elif found := docs_syntax(c["body"]):
+            problems.append(f"DOCS SYNTAX OUTSIDE SUGGESTION {label}: {', '.join(found)}")
         else:
             print(f"  OK {label}")
 
     for r in selected(review.get("replies")):
         try:
             gh_json("api", f"repos/{repo}/pulls/comments/{r['in_reply_to']}")
-            print(f"  OK reply {r['id']} -> {r['in_reply_to']}")
         except GhError:
             problems.append(f"REPLY TARGET MISSING {r['id']}: comment {r['in_reply_to']}")
+            continue
+        if found := docs_syntax(r["body"]):
+            problems.append(f"DOCS SYNTAX OUTSIDE SUGGESTION reply {r['id']}: {', '.join(found)}")
+        else:
+            print(f"  OK reply {r['id']} -> {r['in_reply_to']}")
 
     for w in warnings:
         print(f"  WARN {w}")

@@ -43,6 +43,10 @@ Short reason: testing is the last step of creating the connector.
 
 > Should **Get API credentials** move up as the first H3 under **Create connectors in {{kib}}**? Readers need the credentials before they fill in the form, and that's the order we've been using on the other new connector pages.
 
+**Prerequisites mixed into the setup.** When the intro or the setup steps hold things readers need to have, such as a running vendor plugin, a supported edition, or network reachability, ask on the **Create connectors in {{kib}}** heading. Select this draft by default. No suggestion block, because the content moves:
+
+> Would a short **Prerequisites** section before this one help? <the items> are things readers need to have before they start, rather than steps.
+
 **No `## Overview` heading.** Fold its content into the intro, or into the section it repeats.
 
 **Section name.** Keep a specific H2 title that names the connector, and skip an extra "summary table" heading for the table.
@@ -50,6 +54,8 @@ Short reason: testing is the last step of creating the connector.
 **Test notes in user docs.** Flag phrases such as "in testing", "has not been verified", or a "Notes from live use" heading. Ask for reader guidance instead: what the reader should expect or do. A heading like **Usage notes** works.
 
 **Implementation details in user docs.** For each sentence that explains how the connector works, ask whether readers can act on it or would notice it. Flag retry counts and delays, internal page sizes and time budgets, how a request or signature is built, and notes on how the page was written, such as "the API reference doesn't name a permission, so the table lists…". Suggest the effect readers see instead: "The connector retries a rate-limited request automatically" or "The {{kib}} host clock must be correct". Keep the limits readers set or hit, such as `maxResults`, request timeouts, and size caps.
+
+**Features that readers turn on in another product.** A connector page can gain a section for a feature that readers configure elsewhere, such as an Agent Builder tool option that changes what the connector sends. Readers who land on that section from a link can't tell why it's on the connector page. If the page doesn't already say how the feature uses the connector, suggest that the section opens with that relation, then the reader's problem, then where to turn the feature on.
 
 **Duplicated content.** One explanation in one place. A trailing "Configure the connector" table that repeats the configuration fields should go, after any field it alone mentions moves up.
 
