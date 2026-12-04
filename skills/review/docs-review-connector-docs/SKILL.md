@@ -93,6 +93,8 @@ Read [references/page-outline.md](references/page-outline.md). It has the target
 
 Run the editorial basics on every review, including a second review after an approval. A page that passes the outline can still be hard to read.
 
+Also check the structure against the corpus. List the H2 and H3 headings of two or three recent sibling pages at `origin/main` (`git show origin/main:<path> | rg -n '^#{1,3} '`) and compare them with the page. Then look for a fact that appears in more than one section, and for a Prerequisites bullet that contradicts a step. A page can follow the outline order and still repeat itself.
+
 ### 4. Draft comments
 
 Read [references/comment-style.md](references/comment-style.md) before drafting.

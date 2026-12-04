@@ -57,7 +57,7 @@ Short reason: testing is the last step of creating the connector.
 
 **Features that readers turn on in another product.** A connector page can gain a section for a feature that readers configure elsewhere, such as an Agent Builder tool option that changes what the connector sends. Readers who land on that section from a link can't tell why it's on the connector page. If the page doesn't already say how the feature uses the connector, suggest that the section opens with that relation, then the reader's problem, then where to turn the feature on.
 
-**Duplicated content.** One explanation in one place. A trailing "Configure the connector" table that repeats the configuration fields should go, after any field it alone mentions moves up.
+**Duplicated content.** One explanation in one place. A trailing "Configure the connector" table that repeats the configuration fields should go, after any field it alone mentions moves up. The same applies across sections: a setup step that repeats a configuration field entry (for example, a certificate step next to the **CA certificate** field), or a Prerequisites bullet that lists as already done what a setup step does (for example, "an account exists" next to a step that adds the account). Keep the fact where the reader acts on it and drop the other copies.
 
 **Connector list.** One entry per connector in the snippet, alphabetical within its group. Similar connectors share a group, for example **Endpoint security** for EDR and XDR products. When several open PRs add to the same list, say "whoever lands last could move it there" instead of asking for a change that depends on merge order.
 
