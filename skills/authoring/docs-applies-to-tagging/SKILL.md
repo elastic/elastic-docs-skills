@@ -1,6 +1,6 @@
 ---
 name: docs-applies-to-tagging
-version: 1.7.0
+version: 1.8.0
 description: Validate and generate applies_to tags in Elastic documentation, including for cumulative docs across versions and deployment types. Use when writing new docs pages, reviewing existing pages for correct applies_to usage, deciding whether to preserve or replace existing version-scoped content, or when content changes lifecycle state (experimental, preview, beta, GA, deprecated, removed).
 argument-hint: <file-or-directory-or-intent>
 context: fork
@@ -269,11 +269,13 @@ When content must be version- or deployment-scoped, pick the simplest form that 
 
 Do not reach for tabs when a tagged tip or bullet would do.
 
-**Version-variant lists.** When two or more tagged bullets are the same fact at different versions:
+**Version-variant lists.** When two or more tagged bullets are alternative versions of the same fact:
 
-- Keep them in their own list. Do not mix them with unrelated bullets.
+- Keep them in their own list. Do not mix them with unrelated bullets. Add a lead-in sentence if necessary to preserve that rule and break down version alternatives into sub-bullets, for example. Leave unrelated bullets and paragraphs in their existing order.
 - Lead with an untagged sentence that states the shared condition.
-- Newest first: `serverless` plus the latest stack tag, then the older stack range.
+- Newest first. Use this same sequence for `applies-switch` tabs. The cumulative-docs guidelines page in `sources` is the source of truth (`#order-alternatives`). If this skill and that page diverge, follow the page.
+  1. Available variants before any `unavailable` variant.
+  2. Among available variants: Serverless, then Stack from the newest range to the oldest (`serverless`, then `9.15`, then `9.5`, then `9.0`). A combined item such as `{serverless: ga, stack: ga 9.5+}` stays first when older Stack-only items follow.
 - Every range endpoint must be evidenced. Use the minor where that behavior began, or the corpus sibling pattern for "through X" (usually `9.0-X`). Do not start a range at "current 8.x" or any version you did not verify.
 
 ### Place `applies_to` where the change applies
@@ -296,14 +298,14 @@ Pick the form that matches what the change is scoped to:
       {applies_to}`stack: ga 9.5+` This part only applies from 9.5.
       ```
 - **Admonition or dropdown** — use the `:applies_to:` directive option when prose needs version scoping but doesn't fit any of the inline positions above. Restructure the prose into the admonition rather than inventing a new inline placement.
-- **`applies-switch` tabs** — only when content truly diverges between contexts (a stack-only step that has no serverless equivalent, with materially different code):
+- **`applies-switch` tabs** — only when content truly diverges between contexts (a stack-only step that has no serverless equivalent, with materially different code). Write the items in the newest-first sequence under **Version-variant lists**. docs-builder publishes tabs in source order and selects the first item by default, so an `unavailable` variant must not come first.
 ````markdown
 ::::{applies-switch}
-:::{applies-item} stack: ga
-Stack-specific content here.
-:::
 :::{applies-item} serverless: ga
 Serverless-specific content here.
+:::
+:::{applies-item} stack: ga
+Stack-specific content here.
 :::
 ::::
 ````
