@@ -271,7 +271,7 @@ Do not reach for tabs when a tagged tip or bullet would do.
 
 **Version-variant lists.** When two or more tagged bullets are alternative versions of the same fact:
 
-- Keep them in their own list. Do not mix them with unrelated bullets. Leave unrelated bullets and paragraphs in their existing order.
+- Keep them in their own list. Do not mix them with unrelated bullets. Add a lead-in sentence if necessary to preserve that rule and break down version alternatives into sub-bullets, for example. Leave unrelated bullets and paragraphs in their existing order.
 - Lead with an untagged sentence that states the shared condition.
 - Newest first. Use this same sequence for `applies-switch` tabs. The cumulative-docs guidelines page in `sources` is the source of truth (`#order-alternatives`). If this skill and that page diverge, follow the page.
   1. Available variants before any `unavailable` variant.
