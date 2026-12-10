@@ -85,7 +85,7 @@ Read [references/availability-and-markers.md](references/availability-and-marker
 - **`mapped_pages`:** only pages migrated from the legacy docs have it. A new page with `mapped_pages` points to a URL that never existed, so it should go.
 - **Config fields:** every field in the form (labels from the spec or i18n) appears in the configuration section, not only in a trailing table.
 - **Connector list and toc:** the page has an entry in the connector-list snippet, in the right group and in alphabetical order, and a `toc.yml` entry.
-- **Anything you can't verify** from source, such as vendor roles or console menu labels, becomes a question to the developer, never an assertion.
+- **Anything you can't verify** from source, such as vendor roles or behavior, becomes a question to the developer, never an assertion. Vendor console labels and menu paths are the exception: the developer worked in the console, so don't ask them to confirm these, and don't flag one unless a source contradicts it.
 
 ### 3. Check the page against the outline and the editorial basics
 
@@ -174,5 +174,5 @@ python3 <skill-dir>/scripts/compare_drafts.py drafts.initial.json drafts.json --
 - **A 5xx from the reviews API doesn't mean it failed.** A large review can post and still return 502. Check for the review before retrying, or the developer gets duplicates.
 - **Several large reviews in a row hit the secondary rate limit.** Wait about two minutes, confirm nothing posted, then retry.
 - **A generated canvas stays hidden until you open and link it.** `build_canvas.py` writes the file from the shell, so Cursor never shows it in the chat. Open it with `open_resource` and link its absolute path in the same turn, as step 5 says.
-- **No thank-yous.** Don't open comments or summaries with thanks. The one exception is a later review where the developer applied all your earlier points: end its summary line with a short thank-you. Keep review summaries to one line. On the first review of a PR, add the AI-assisted note from `comment-style.md` after it, unless the PR only makes a small addition to an existing page.
+- **No thank-yous.** Don't open comments or summaries with thanks. The one exception is a later review where the developer applied all your earlier points: end its summary line with a short thank-you. Keep review summaries to one line. On the first review of a PR, add the AI-assisted note from `comment-style.md` after it, unless the review has fewer than 5 inline comments or the PR only makes a small addition to an existing page.
 - **The developer isn't the docs owner, and you aren't the code owner.** Don't explain what the code does. Ask the developer to confirm any technical claim you couldn't test.
