@@ -1,6 +1,6 @@
 ---
 name: docs-check-style
-version: 1.6.0
+version: 1.7.0
 description: Check documentation for Elastic style guide compliance using Vale linter output and style rules. Use when the user asks to check, lint, or review docs for voice, tone, grammar, formatting, accessibility, or word choice issues, or when a docs review runs. Do not trigger on ordinary drafting or editing.
 argument-hint: <file-or-directory>
 context: fork
@@ -66,8 +66,9 @@ Check every document against the rules below. Categorize each issue by area.
 ### Voice and tone
 
 - **Active voice**: Prefer active over passive. Passive is acceptable only when active sounds awkward.
-- **Present tense**: Write in present tense. Avoid "will," "would," "should," "could," "currently," "now."
-- **Second person**: Use "you/your/yours." Never use "I/me/my." Use "we" sparingly ("we recommend" is OK).
+- **Present tense**: Write in present tense. Avoid "will," "currently," "now."
+- **Recommendations and modal verbs**: Default to the imperative (active voice, second person) for the best or recommended approach: "Back up your data first," not "You should back up your data" or "It is recommended that you back up your data." Use "must" or "need to" for requirements and "can" or "might" for options. Avoid "should," "could," and "would" for instructions and options. "Should" is acceptable to describe an expected outcome the reader can verify ("The request should return a `200` status code"). Use "we recommend" sparingly, only for a real preference among valid options, never for a requirement. When you flag a finding, suggest the concrete rewrite. Reference: https://www.elastic.co/docs/contribute-docs/style-guide/grammar-spelling#recommendations-modal-verbs
+- **Second person**: Use "you/your/yours." Never use "I/me/my." Use "we" sparingly (for example, "we recommend" for a genuine preference, not a requirement).
 - **No "please"**: Remove "please" from instructions. Exception: when users must wait or face inconvenience.
 - **Contractions**: Use them for conversational tone. Don't mix contractions with spelled-out equivalents in the same context. Avoid ambiguous contractions ("there'd," "it'll," "they'd"). Don't contract "Elastic" to replace "Elastic is" (e.g., not "Elastic's excited to release...").
 - **Concise sentences**: Limit conjunctions to two per sentence. Prefer simple present over gerunds in prose.
