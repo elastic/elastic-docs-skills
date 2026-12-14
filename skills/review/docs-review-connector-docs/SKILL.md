@@ -85,7 +85,7 @@ Read [references/availability-and-markers.md](references/availability-and-marker
 - **`mapped_pages`:** only pages migrated from the legacy docs have it. A new page with `mapped_pages` points to a URL that never existed, so it should go.
 - **Config fields:** every field in the form (labels from the spec or i18n) appears in the configuration section, not only in a trailing table.
 - **Connector list and toc:** the page has an entry in the connector-list snippet, in the right group and in alphabetical order, and a `toc.yml` entry.
-- **Anything you can't verify** from source, such as vendor roles or behavior, becomes a question to the developer, never an assertion. Vendor console labels and menu paths are the exception: the developer worked in the console, so don't ask them to confirm these, and don't flag one unless a source contradicts it.
+- **Vendor-related information** covers supported versions, roles and permissions, console labels and menu paths, and vendor behavior. Try to verify it first, from the vendor's docs or from public vendor code. If you can't, trust the developer: they worked with the product. Don't ask them to confirm it, and flag it only when a source contradicts it, such as the spec, the PR code, the vendor's docs, or another part of the page. A technical claim about the Kibana side that you can't test still becomes a question to the developer, never an assertion.
 
 ### 3. Check the page against the outline and the editorial basics
 
