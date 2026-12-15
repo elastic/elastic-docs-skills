@@ -82,6 +82,7 @@ Read [references/availability-and-markers.md](references/availability-and-marker
 - **Availability statement:** it matches `supportedFeatureIds` in the spec at the PR head. A connector can ship for Agent Builder, Workflows, or both from its first release, so read the array every time and don't assume an order.
 - **Markers:** every `isTool: false` action carries a marker on its own line, the definition term, not only in a summary table.
 - **`applies_to` version:** a new page on `main` uses the version `main` builds, from `git show origin/main:package.json` (the `version` field, for example `9.7.0` gives `9.7`). Before flagging an earlier version, check the PR's labels with `gh pr view <n> --repo elastic/kibana --json labels`. A PR labeled for backport to an earlier minor, for example `backport:version` with `v9.6.1`, can legitimately use that minor.
+- **Renamed, added, or removed actions and fields:** compare the spec at the PR head with the last release branch (`git grep -n <oldName> origin/<previous minor> -- <spec path>`). If the old name shipped, the page is cumulative. The new names need an `applies_to` tag for the version `main` builds, and the old names stay documented for the earlier version. Read `docs-applies-to-tagging` before you draft, and use its cumulative rules and syntax.
 - **`mapped_pages`:** only pages migrated from the legacy docs have it. A new page with `mapped_pages` points to a URL that never existed, so it should go.
 - **Config fields:** every field in the form (labels from the spec or i18n) appears in the configuration section, not only in a trailing table.
 - **Connector list and toc:** the page has an entry in the connector-list snippet, in the right group and in alphabetical order, and a `toc.yml` entry.
@@ -101,7 +102,7 @@ Read [references/comment-style.md](references/comment-style.md) before drafting.
 
 Write the drafts to `drafts.json`, using the schema in [references/posting.md](references/posting.md). Each comment has a stable ID, a priority, a one-line "why" for the user that is never posted, and an `expect` substring of the target line.
 
-- **P1:** fix before merge. Wrong version, missing markers, a broken or bogus link, a missing connector-list entry.
+- **P1:** fix before merge. Wrong or missing version applicability (including renamed, added, or removed actions on a page that already shipped), missing markers, a broken or bogus link, a missing connector-list entry.
 - **P2:** reader-facing accuracy or clarity.
 - **P3:** outline and style.
 
