@@ -92,7 +92,7 @@ Read [references/availability-and-markers.md](references/availability-and-marker
 
 Read [references/page-outline.md](references/page-outline.md). It has the target outline, the recurring asks with ready-made suggestion text, the editorial basics, and what not to flag.
 
-Run the editorial basics on every review, including a second review after an approval. A page that passes the outline can still be hard to read.
+Before you draft, read the user's own editorial preferences if the workspace has them, for example an `editorial-preferences.md` that `AGENTS.md` points to. They override the defaults here. Then run the editorial basics on every review, including a second review after an approval, with each search on the whole page and again on your suggestion blocks. A page that passes the outline can still be hard to read.
 
 Also check the structure against the corpus. List the H2 and H3 headings of two or three recent sibling pages at `origin/main` (`git show origin/main:<path> | rg -n '^#{1,3} '`) and compare them with the page. Then look for a fact that appears in more than one section, and for a Prerequisites bullet that contradicts a step. A page can follow the outline order and still repeat itself.
 
@@ -106,7 +106,7 @@ Write the drafts to `drafts.json`, using the schema in [references/posting.md](r
 - **P2:** reader-facing accuracy or clarity.
 - **P3:** outline and style.
 
-When the drafts are complete, copy `drafts.json` to `drafts.initial.json` before the user sees them. Step 8 compares the posted reviews against this copy.
+When the drafts are complete, copy `drafts.json` to `drafts.initial.json` before the user sees them. Step 8 compares the posted reviews against this copy. If you revise the drafts after the user has seen them, copy again after each revision, so that step 8 shows the user's edits and not yours.
 
 ### 5. Present drafts for selection
 
@@ -175,5 +175,6 @@ python3 <skill-dir>/scripts/compare_drafts.py drafts.initial.json drafts.json --
 - **A 5xx from the reviews API doesn't mean it failed.** A large review can post and still return 502. Check for the review before retrying, or the developer gets duplicates.
 - **Several large reviews in a row hit the secondary rate limit.** Wait about two minutes, confirm nothing posted, then retry.
 - **A generated canvas stays hidden until you open and link it.** `build_canvas.py` writes the file from the shell, so Cursor never shows it in the chat. Open it with `open_resource` and link its absolute path in the same turn, as step 5 says.
+- **The GitHub scripts need network access.** `build_canvas.py`, `check_drafts.py`, `post_reviews.py`, `list_threads.py`, and `compare_drafts.py --live` call the GitHub API. If one fails with `Forbidden`, run it again with network permission.
 - **No thank-yous.** Don't open comments or summaries with thanks. The one exception is a later review where the developer applied all your earlier points: end its summary line with a short thank-you. Keep review summaries to one line. On the first review of a PR, add the AI-assisted note from `comment-style.md` after it, unless the review has fewer than 5 inline comments or the PR only makes a small addition to an existing page.
 - **The developer isn't the docs owner, and you aren't the code owner.** Don't explain what the code does. Ask the developer to confirm any technical claim you couldn't test.

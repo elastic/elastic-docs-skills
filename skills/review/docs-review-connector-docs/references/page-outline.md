@@ -51,6 +51,8 @@ Short reason: testing is the last step of creating the connector.
 
 **No `## Overview` heading.** Fold its content into the intro, or into the section it repeats.
 
+**Action under the wrong heading.** Each action sits under the H3 that matches what it does. A write action under a **Read** heading, or a lookup under a write heading, sends readers who scan by task to the wrong place. Ask on the action's line whether it fits better in its own H3. No suggestion block, because the entry moves.
+
 **Section name.** Keep a specific H2 title that names the connector, and skip an extra "summary table" heading for the table.
 
 **Test notes in user docs.** Flag phrases such as "in testing", "has not been verified", or a "Notes from live use" heading. Ask for reader guidance instead: what the reader should expect or do. A heading like **Usage notes** works.
@@ -71,18 +73,16 @@ Review the prose as an editor, not only against the outline. Readers notice a se
 
 - **Semicolons that join clauses.** Split them into two sentences. Run `rg -n ';'` on the page, because they hide in table cells and parentheses.
 - **Em dashes and "e.g."** Replace them with a colon, a new sentence, or "for example".
-- **"Click".** Use "Select".
-- **A sentence that packs several facts, conditions, or error cases.** Split it into sentences, or into two paragraphs when the second part is a separate case. Keep every fact.
+- **"Click" and "choose" for a UI selection.** Use "Select".
+- **A closing ", so …" or ", which …" clause** that states the obvious consequence. Put the consequence in its own sentence, or lead with it.
+- **A line that opens with a limit or a negative**, such as "Only for platform X:" or "Agents can't use…". Lead with what the field holds or what the reader can do, and put the condition after it.
+- **A sentence that packs several facts, conditions, or error cases.** Split it into sentences, or into two paragraphs when the second part is a separate case. In a definition list, indent the second paragraph by four spaces so it stays in the same entry. Keep every fact.
 - **Steps run together in one sentence.** Give each step its own sentence, for example with "First" and "Then".
-- **US spelling.**
+- **US spelling**, such as "license" and "canceled".
 
 If you rewrite a line, lead with the reader's goal where it helps: "To keep waiting for the same file, call the action again…". When the line changes anyway, also capitalize the first word after a colon.
 
-For a pattern that repeats across the page, such as joining semicolons or em dashes, add one general note to the review summary. Name the pattern, give the count, and say why it hurts readers. These patterns are common markers of AI-written text, so the note can say that. Then ask the developer to fix them across the page. Example:
-
-> One general note: the page has 27 semicolons joining clauses. That's a common marker of AI-written text, and it makes the longer descriptions harder to follow. Could you split them into separate sentences? The same goes for em dashes and similar patterns on future connector pages. I've only left inline suggestions where a description needs breaking down.
-
-Keep inline suggestions for lines where the fix needs a real rewrite, such as a long description that packs several facts or error cases. A one-word fix that the general note already covers doesn't get its own comment.
+Fix a pattern that repeats across the page, such as joining semicolons or em dashes, inside the rewrite of each line that carries it. A rewrite shows the developer what better prose looks like, and a count in the review summary doesn't. Don't add a general note to the review summary. Run each search below on the whole page, not only on your own drafts, and again on the text of your suggestion blocks, so that no line is missed and no drafting habit leaks into the suggestions.
 
 Don't flag passive voice in action descriptions, missing contractions, Oxford commas, correct and clear word choices, or sentence length on its own. These are nitpicks, and they bury the fixes readers notice.
 
