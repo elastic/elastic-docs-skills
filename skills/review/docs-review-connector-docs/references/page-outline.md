@@ -82,7 +82,7 @@ Review the prose as an editor, not only against the outline. Readers notice a se
 
 If you rewrite a line, lead with the reader's goal where it helps: "To keep waiting for the same file, call the action again…". When the line changes anyway, also capitalize the first word after a colon.
 
-Fix a pattern that repeats across the page, such as joining semicolons or em dashes, inside the rewrite of each line that carries it. A rewrite shows the developer what better prose looks like, and a count in the review summary doesn't. Don't add a general note to the review summary. Run each search below on the whole page, not only on your own drafts, and again on the text of your suggestion blocks, so that no line is missed and no drafting habit leaks into the suggestions.
+Fix a pattern that repeats across the page, such as joining semicolons or em dashes, inside the rewrite of each line that carries it. A rewrite shows the developer what better prose looks like, and a count in the review summary doesn't. Don't add a general note to the review summary. Run each search below on the whole page, not only on your own drafts, and again on the text of your suggestion blocks, so that no line is missed and no drafting habit leaks into the suggestions. Give every hit its own suggestion, with no cutoff, and count the hits against the suggestions before you finish.
 
 Don't flag passive voice in action descriptions, missing contractions, Oxford commas, correct and clear word choices, or sentence length on its own. These are nitpicks, and they bury the fixes readers notice.
 

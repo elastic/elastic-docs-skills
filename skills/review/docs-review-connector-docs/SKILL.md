@@ -59,6 +59,7 @@ Copy this checklist and track it:
 - [ ] 2. Check facts: availability, markers, applies_to, config fields, actions
 - [ ] 3. Check the page against the outline, the recurring asks, and the editorial basics
 - [ ] 4. Draft comments into drafts.json
+- [ ] 4b. Completion gate: fill in the run record with evidence for steps 1 to 4
 - [ ] 5. Present drafts for selection and editing
 - [ ] 6. Before posting: re-check heads, anchors, auto-merge
 - [ ] 7. Post after explicit validation, then verify
@@ -70,6 +71,7 @@ Copy this checklist and track it:
 - Start with each PR's status: `gh pr view <n> --repo elastic/kibana --json state,headRefOid,autoMergeRequest,reviews`. Note the state, the head SHA, auto-merge, and any review the user already left. If the user already reviewed the current head, show that review and ask before drafting another one.
 - Use a local `elastic/kibana` clone. Confirm `git remote get-url origin`, then `git fetch origin main`. Read baseline files at `origin/main` with `git show origin/main:<path>`, never from a stale working tree.
 - Every line number you draft is tied to the head SHA you recorded.
+- Fetch the PR head into the local clone with `git fetch origin pull/<n>/head:pr-<n>`, and confirm `git rev-parse pr-<n>` equals the head SHA you recorded. Read every file at the PR head with `git show pr-<n>:<path>`. This never touches the working tree.
 - Read the docs files at the PR head: the `*-action-type.md` page, `docs/reference/connectors-kibana/_snippets/data-context-sources-connectors-list.md`, and `docs/reference/toc.yml`. Use `gh pr diff` for the changed hunks.
 - Read every existing review comment, including bots and the user's own earlier comments. The status call above returns the review summaries, and `python3 <skill-dir>/scripts/list_threads.py <n>` lists the inline threads with the ID a reply needs. Vale and other bots post as PR comments, not inline threads, so also run `gh pr view <n> --repo elastic/kibana --json comments`. Keep a Vale suggestion that lands on a line the PR changes. Don't repeat a point someone already made. If one of the user's earlier suggestions turns out wrong, draft a reply in that thread instead of a new comment.
 - Read the connector spec at the PR head: `metadata.supportedFeatureIds`, `metadata.docsUrl`, each action's `isTool`, and the config and auth fields with their labels.
@@ -94,6 +96,8 @@ Read [references/page-outline.md](references/page-outline.md). It has the target
 
 Before you draft, read the user's own editorial preferences if the workspace has them, for example an `editorial-preferences.md` that `AGENTS.md` points to. They override the defaults here. Then run the editorial basics on every review, including a second review after an approval, with each search on the whole page and again on your suggestion blocks. A page that passes the outline can still be hard to read.
 
+Also run Vale on the page at the PR head, and again on the text of every suggestion you draft: `vale --config ~/Documents/github/vale-rules/.vale.ini --output=line <file>`. Save the page or the suggestions to a scratch file first, because Vale needs a path. Every Vale hit on a line the PR changes is a candidate. Keep the ones that help a reader.
+
 Also check the structure against the corpus. List the H2 and H3 headings of two or three recent sibling pages at `origin/main` (`git show origin/main:<path> | rg -n '^#{1,3} '`) and compare them with the page. Then look for a fact that appears in more than one section, and for a Prerequisites bullet that contradicts a step. A page can follow the outline order and still repeat itself.
 
 ### 4. Draft comments
@@ -107,6 +111,31 @@ Write the drafts to `drafts.json`, using the schema in [references/posting.md](r
 - **P3:** outline and style.
 
 When the drafts are complete, copy `drafts.json` to `drafts.initial.json` before the user sees them. Step 8 compares the posted reviews against this copy. If you revise the drafts after the user has seen them, copy again after each revision, so that step 8 shows the user's edits and not yours.
+
+### 4b. Completion gate
+
+This skill has been run with steps skipped. Skipping a step is a failed review, even on a small PR or one that looks like the last one. Before you show any draft (step 5), post this run record in chat, one row per line, with evidence you produced in this run. A row with no evidence means the step isn't done. Run it now.
+
+| Step | Evidence to show |
+|---|---|
+| PR status | State, head SHA, auto-merge, reviews, labels |
+| PR head fetched | `pr-<n>` SHA equals the recorded head SHA |
+| Existing threads | Output of `list_threads.py` and the PR comments call, with the thread count |
+| Spec read | `supportedFeatureIds`, `docsUrl`, and the count of `isTool: false` actions, compared with the page |
+| Kibana baseline | "Documentation and Icons" section of the `review-connector` skill read at `origin/main`, with one line on what applied |
+| Contract test | Rules read at `origin/main`, with the result for each rule against the page |
+| Availability and markers | `availability-and-markers.md` read, and the verdict |
+| `applies_to` | `main` version, labels checked, and the verdict |
+| Config fields and labels | Each form label checked against the spec or shared i18n, including spec overrides |
+| Connector list and toc | Group, alphabetical position, and the `toc.yml` parent node |
+| Siblings | The names of two or three recent sibling pages compared, and what the comparison showed |
+| Vendor facts | Each vendor claim checked, with the source, or marked unverified with a test Florent can run |
+| Editorial pass | The user's editorial preferences read in full if the workspace has them, and the Vale hit count for the page |
+| Suggestion text | Vale run on the suggestions, with the hit count |
+| Repeated patterns | Hit count for each pattern, and the number of suggestions drafted for it |
+| `check_drafts.py` | The result of a run on the finished `drafts.json` |
+
+Don't post a summary that says the review is complete until every row has evidence. Never claim a check you didn't run. If a tool is unavailable, say so in the row instead of leaving it out.
 
 ### 5. Present drafts for selection
 

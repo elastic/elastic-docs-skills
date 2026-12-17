@@ -18,7 +18,7 @@ An action with `isTool: false` defaults to the `destroy` scope (`resolveActionSc
 
 Then check the page against the combination:
 
-- **Agent Builder and Workflows:** the page says "You can use this connector in **Agent Builder** and **Workflows**." No action needs a marker.
+- **Agent Builder and Workflows:** the page says "You can use this connector in **Agent Builder** and **Workflows**." No marker is required. `_(Not exposed to agents)_` is allowed on `isTool: false` actions.
 - **Agent Builder only:** the page says **Agent Builder** only. Every `isTool: false` action carries `_(API only)_`, and nothing claims workflow use.
 - **Workflows only:** the page says **Workflows** only. No action needs a marker, and nothing presents an action as an agent tool.
 
@@ -52,7 +52,7 @@ Other rules:
 
 - Don't ask the author to add a forward-looking sentence such as "Workflow support is planned for a future release." If the page already has it, leave it. Specific, present-tense statements age better than promises.
 - Don't flag a description, intro, or connector-list line because it lists an API-only action next to the others. These actions will be fully supported later.
-- If the connector declares `workflows`, there's nothing to mark. The contract test then fails on any leftover marker.
+- If the connector declares `workflows`, no marker is required. The contract test accepts only `_(Not exposed to agents)_`, and only on `isTool: false` actions. It fails on `_(API only)_` and `_(not yet available)_`. When the page already uses `_(Not exposed to agents)_` and explains it, keep the author's marker and wording.
 
 ## The contract test
 
