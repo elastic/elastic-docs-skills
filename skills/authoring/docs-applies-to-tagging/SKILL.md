@@ -121,13 +121,16 @@ For admonitions and dropdowns, you can also use object notation or JSON for mult
 
 ### Keys
 
-Use only **one dimension** at page level:
+Use only **one dimension** at page level. The only exception is overview pages that disambiguate which features are available in which contexts. See **Overview pages that disambiguate features**.
 
 | Dimension | Keys |
 |-----------|------|
+| Cloud | `cloud` (no subkeys) |
 | Stack/Serverless | `stack`, `serverless` (subkeys: `security`, `elasticsearch`, `observability`, `vectordb`) |
 | Deployment | `deployment` (subkeys: `ech`, `ece`, `eck`, `self`), `serverless` |
 | Product | `product` (subkeys: APM agents, EDOT SDKs, tools — see [full key reference](https://www.elastic.co/docs/contribute-docs/how-to/cumulative-docs/reference)) |
+
+`cloud` marks features of Elastic Cloud itself: the console, organizations, user management and authentication, and billing. It does not mean that a feature is available in Elastic Cloud Hosted or Serverless deployments.
 
 Use `ech` for Elastic Cloud Hosted. `ess` is a deprecated alias and should not be generated in new tags. If existing content uses `ess`, flag it as deprecated and suggest `ech` unless local build constraints require keeping the old key.
 
@@ -143,7 +146,7 @@ Use `ech` for Elastic Cloud Hosted. `ess` is a deprecated alias and should not b
 | Range (inclusive) | `x.x-y.y` or `x.x.x-y.y.y` | `preview 9.0-9.2` | 9.0-9.2 |
 | Exact | `=x.x` or `=x.x.x` | `beta =9.1` | 9.1 |
 
-Unversioned products (serverless) use lifecycle only: `serverless: ga`.
+Unversioned products use lifecycle only: `serverless: ga`, `cloud: ga`.
 
 When generating new tags, make version intent explicit:
 - **Tag at the minor level by default.** Even when a feature ships in a patch release (for example 9.4.2), tag it at the minor: `stack: ga 9.4`, not `stack: ga 9.4.2`. Badges only ever display Major.Minor, so a patch-level tag adds no reader-visible precision and just diverges from how the rest of the docs are tagged. **Don't name the patch number in prose either.** Cumulative docs treat a minor-level tag as always representing the latest patch of that minor — once a feature ships in any patch, write it as simply available in that minor, with no "starting in x.y.z" qualifier. A plain-text patch callout is an extremely rare exception (see version display notes), not a default fallback: reach for it only when omitting the patch would actively mislead a reader on an earlier patch of the same minor, and treat it as a judgment call worth flagging for review rather than doing unprompted, since it undermines the assumption the rest of the corpus relies on.
@@ -178,7 +181,7 @@ stack: preview =9.0, beta =9.1, ga 9.2+
 ```
 Always renders as: GA since 9.2, Beta in 9.1, Preview in 9.0 — newest to oldest.
 
-Similarly, multiple keys in a single directive are reordered consistently: Stack/Serverless first, then deployment types (ECH, ECK, ECE, Self-managed), then product keys.
+Similarly, multiple keys in a single directive are reordered consistently: Cloud first, then Stack/Serverless, then deployment types (ECH, ECK, ECE, Self-managed), then product keys.
 
 ## Settings YAML
 
@@ -203,7 +206,7 @@ If the task is adding or changing a Kibana `kibana.yml` or Advanced Settings key
 When validating, check for these errors:
 
 1. **Missing page-level tag** — every page must have `applies_to` in frontmatter
-2. **Mixed dimensions** — only one dimension per page level (stack/serverless OR deployment OR product). Does not apply to `{settings}` YAML. See **Settings YAML**.
+2. **Mixed dimensions** — only one dimension per page level (cloud OR stack/serverless OR deployment OR product). Does not apply to `{settings}` YAML. See **Settings YAML**. Also does not apply to overview pages that disambiguate which features are available in which contexts. See **Overview pages that disambiguate features**.
 3. **One version per lifecycle** — `ga 9.2, ga 9.3` is invalid
 4. **One open-ended per key** — only one `+` lifecycle allowed per key
 5. **Invalid exact syntax** — exact versions must use `=x.x` or `=x.x.x`, not a bare version that is meant to be exact
@@ -225,6 +228,7 @@ When validating, check for these errors:
     - ✅ `- {applies_to}`eck: ga 3.6+` On ECK, set `spec.backgroundTasks` and let ECK run...`
     - ✅ `**Playground:** {applies_to}`stack: deprecated 9.4+` Playground is deprecated...`
 14. **Section-level block after body content** — a section-level `{applies_to}` block must directly follow its heading, before any body content. A block placed after paragraphs, lists, or other content is misplaced. A block inside an admonition or dropdown is also misplaced, because those components take the dedicated `:applies_to:` option. Move the block directly below the heading, or use an inline tag or the component option.
+15. **Version on an unversioned key** — `serverless` and `cloud` are unversioned. `serverless: ga 9.0` and `cloud: ga 9.0` are invalid; use `serverless: ga` or `cloud: ga`.
 16. **Redundant inline tag duplicating parent scope** — an inline `{applies_to}` whose keys, lifecycles, and versions are already fully covered by the page-level or enclosing section-level tag adds no information. Remove it unless the inline tag narrows or changes the scope.
 
 ## Guidelines for tagging
@@ -243,6 +247,38 @@ When validating, check for these errors:
 - Content is genuinely version- or deployment-scoped, isn't already covered by a parent tag, and isn't better expressed inline.
 - Functionality is added in a specific release, lifecycle state changes (preview → GA, deprecated, removed), or availability differs across products or deployment types.
 - A new version-scoped capability, option, workflow step, availability change, or behavior change is being documented. Add the appropriate `applies_to` tag even when the target minor is unreleased. Release status affects which version evidence is valid, not whether version-scoped documentation needs a badge.
+
+### Elastic Cloud pages
+
+Use `cloud` when the page is primarily about Elastic Cloud itself: the console, organizations, user management and authentication, or billing.
+
+- **Replacing the `ech` plus `serverless` pair.** Many existing pages use `ech` plus `serverless` as a stand-in for Elastic Cloud. Older pages use the deprecated `ess` key in place of `ech`, so treat `ess` plus `serverless` the same way. Suggest replacing the pair with `cloud` only when the feature belongs to the account, organization, authentication, or billing. Keep `ech` and `serverless` when the feature configures or manages a specific deployment or project, when its lifecycle differs between the two, or when the page describes the pricing of a single product. Replace the pair; don't add `cloud` next to it. In validate mode, report this as a suggestion, not an error.
+- **Sections and inline content.** On a page tagged for another dimension, tag `cloud` on a section or inline element that describes Elastic Cloud itself. For example, the [Security](https://www.elastic.co/docs/deploy-manage/security#managed-security-in-elastic-cloud) overview has a section called "Managed security in Elastic Cloud" that describes the security that Elastic Cloud provides. That section takes a section-level block:
+  ````markdown
+  ## Managed security in Elastic Cloud
+  ```{applies_to}
+  cloud: ga
+  ```
+  ````
+  The inline form is `` {applies_to}`cloud: ga` ``.
+- **Cloud Connect pages.** Pages about connecting an ECE, ECK, or self-managed cluster to a Cloud Connect service, such as AutoOps, are tagged with the `deployment` keys for the supported types. Don't add `cloud`. An Elastic Cloud account is a requirement, so it belongs in the page body as a prerequisite.
+- **Features available everywhere.** Overview pages for a Cloud service that is available on every deployment type, such as the AutoOps overview, keep `stack` and `serverless`.
+
+### Overview pages that disambiguate features
+
+Overview pages that disambiguate which features are available in which contexts can tag keys from more than one dimension at the page level. These pages route readers to the version of a feature for their context, such as the API keys and Users and roles pages. Tag the keys for each context that the page points to, for example:
+
+```yaml
+applies_to:
+  cloud: ga
+  stack: ga
+  serverless: ga
+  deployment:
+    ech: ga
+    ece: ga
+```
+
+Don't flag mixed dimensions on these pages. All other pages tag only their primary dimension at the page level, and add the secondary dimension to sections or to the page body as a requirement.
 
 ### Placement and lifecycle hygiene
 
@@ -339,6 +375,12 @@ applies_to:
     elasticsearch: unavailable
 ```
 
+**Elastic Cloud feature, such as organization or billing settings:**
+```yaml
+applies_to:
+  cloud: ga
+```
+
 **Deployment with subkeys:**
 ```yaml
 applies_to:
@@ -381,7 +423,7 @@ Before suggesting any change involving version-scoped content, ask:
 ### Lifecycle changes
 
 - **Versioned products (stack):** append the new state, keep the old. A feature that was `preview` at 9.0 and `ga` at 9.2 becomes `stack: ga 9.2+, preview =9.0`. Older readers still see the preview note; newer readers see the GA badge.
-- **Unversioned products (serverless):** replace the old state entirely. The current state is what users see — there's no version axis to preserve along.
+- **Unversioned products (serverless, cloud):** replace the old state entirely. The current state is what users see — there's no version axis to preserve along.
 
 ### Removals
 
@@ -409,9 +451,9 @@ Use this flow when the user describes a change and asks for the correct `applies
 
 From the user's prompt, pull the following. Ask **one** focused clarifying question if any are missing and material:
 
-- **Dimension** — stack/serverless, deployment, or product. If both stack and serverless apply, use stack/serverless. Use only one dimension at page level.
+- **Dimension** — cloud, stack/serverless, deployment, or product. If both stack and serverless apply, use stack/serverless. If the feature belongs to Elastic Cloud itself, such as organization or billing settings, use cloud. Use only one dimension at page level, except on overview pages that disambiguate which features are available in which contexts.
 - **Lifecycle per key** — experimental, preview, beta, ga, deprecated, removed, or unavailable.
-- **Version per lifecycle** (versioned products only) — the minor (or patch) where each lifecycle starts.
+- **Version per lifecycle** (versioned products only, never `cloud` or `serverless`) — the minor (or patch) where each lifecycle starts.
 - **Sub-projects** (serverless only) — elasticsearch, observability, security, vectordb, or omit if all apply.
 - **Scope of the change** — whole page, a specific section, a list item, a paragraph, or an admonition. Determines which level of annotation to generate.
 - **Whether the change preserves or replaces existing content** — if the user is updating an existing page, ask whether older-version readers still need the old text. Apply the **Cumulative documentation rules** above.
@@ -423,7 +465,7 @@ Apply the cumulative-docs rules:
 
 - If the page already documents an older state (e.g., a previous default value, an earlier behavior), prefer adding tagged new content alongside rather than replacing the old.
 - For versioned-product lifecycle changes, append the new state to the existing tag.
-- For unversioned-product lifecycle changes, replace the old state.
+- For unversioned-product lifecycle changes, such as `serverless` or `cloud`, replace the old state.
 - For removals from versioned products, keep the content and add `removed`.
 
 ### Step 3: Pick the form that matches what the change is scoped to
