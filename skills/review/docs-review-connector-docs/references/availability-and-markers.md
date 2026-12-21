@@ -28,6 +28,8 @@ Context Engine isn't fully released, so connector pages don't mention it yet. Do
 
 `serverless` is unversioned. A bare `serverless: preview` promises availability as soon as the page publishes, so check it separately from the Stack version.
 
+Serverless is a deployment type with its own availability, not an add-on to a Stack requirement. Don't suggest wording that puts it in a parenthesis, such as "or an Elastic serverless project". Serverless project types and tiers can gate capabilities, so check availability by project type and tier before you word or tag it.
+
 ## The marker policy
 
 On an Agent Builder-only connector, recommend `_(API only)_` on every `isTool: false` action, explained once near the top. "Not yet available" doesn't tell readers what they can do with these actions today. They already work through the API.

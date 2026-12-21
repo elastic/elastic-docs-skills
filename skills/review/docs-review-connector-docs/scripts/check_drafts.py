@@ -55,6 +55,16 @@ def docs_syntax(text):
     return sorted(set(DOCS_SYNTAX.findall(prose)))
 
 
+# A closing ", so" clause breaks the plain-style rule. A quoted ', so"' mention is fine.
+CLOSING_SO = re.compile(r", so\b(?!\")")
+
+
+def closing_so(text):
+    """Return True when the comment text, outside fenced blocks and inline code, has a ', so' clause."""
+    prose = INLINE_CODE.sub("", FENCED_BLOCK.sub("", text or ""))
+    return bool(CLOSING_SO.search(prose))
+
+
 def check_review(repo, review, viewer):
     n = review["number"]
     problems, warnings = [], []
@@ -83,6 +93,8 @@ def check_review(repo, review, viewer):
     found = docs_syntax(review_body(review))
     if found:
         problems.append(f"DOCS SYNTAX OUTSIDE SUGGESTION in the review summary: {', '.join(found)}")
+    if closing_so(review_body(review)):
+        warnings.append("PLAIN STYLE in the review summary: closing ', so' clause. Split it into two sentences.")
 
     files = {f["filename"]: commentable_lines(f.get("patch")) for f in gh_list(f"repos/{repo}/pulls/{n}/files?per_page=100")}
     contents = {}
@@ -106,6 +118,8 @@ def check_review(repo, review, viewer):
             problems.append(f"DOCS SYNTAX OUTSIDE SUGGESTION {label}: {', '.join(found)}")
         else:
             print(f"  OK {label}")
+        if closing_so(c["body"]):
+            warnings.append(f"PLAIN STYLE {label}: closing ', so' clause in the comment text. Split it into two sentences.")
 
     for r in selected(review.get("replies")):
         try:
@@ -117,6 +131,8 @@ def check_review(repo, review, viewer):
             problems.append(f"DOCS SYNTAX OUTSIDE SUGGESTION reply {r['id']}: {', '.join(found)}")
         else:
             print(f"  OK reply {r['id']} -> {r['in_reply_to']}")
+        if closing_so(r["body"]):
+            warnings.append(f"PLAIN STYLE reply {r['id']}: closing ', so' clause in the reply text. Split it into two sentences.")
 
     for w in warnings:
         print(f"  WARN {w}")
