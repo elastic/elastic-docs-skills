@@ -1,0 +1,35 @@
+{
+  "skill_name": "deployment-specific-content",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm writing a section on adding a custom plugin that only works on ECK. The page is a shared plugins page for all deployment types. How should I scope it?",
+      "expected_output": "Section-level scope for ECK, with pointers for other types",
+      "expectations": [
+        "Recommends scoping the ECK section, not the whole page",
+        "Mentions init containers or volumes as the ECK mechanism",
+        "Recommends a cross-reference for readers on other deployment types",
+        "Defers tag syntax to docs-applies-to-tagging"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This ECE-only page says 'Self-managed users edit elasticsearch.yml directly.' Review the wording.",
+      "expected_output": "Flags self-managed as a catch-all and asks for named deployment types",
+      "expectations": [
+        "Flags that ECE is not interchangeable with self-managed",
+        "Asks for each deployment type to be named",
+        "Does not add self-managed to the page scope"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I want to add a tip on a Stack page mentioning that Serverless handles this automatically. Should I add serverless to the frontmatter?",
+      "expected_output": "No, wayfinding hints do not change frontmatter",
+      "expectations": [
+        "Says not to add serverless to page-level applies_to",
+        "Explains that scope reflects what the page is about"
+      ]
+    }
+  ]
+}

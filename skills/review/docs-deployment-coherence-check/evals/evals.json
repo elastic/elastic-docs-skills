@@ -1,0 +1,65 @@
+{
+  "skill_name": "deployment-coherence-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit this page. Frontmatter: applies_to: stack: ga. Body opening: 'In ECE and ECH, open the Cloud UI and select Edit.'",
+      "expected_output": "Reports a body-vs-tag finding",
+      "expectations": [
+        "Reports category body-vs-tag",
+        "Quotes the opening sentence as evidence",
+        "Does not edit the file",
+        "Suggests a fix that makes tags and prose agree"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit this page: 'Self-managed users can add files to /etc/elasticsearch.' The page is tagged for ECK, ECE, and self-managed.",
+      "expected_output": "Reports self-managed-catch-all and wrong-surface-step",
+      "expectations": [
+        "Reports self-managed-catch-all",
+        "Reports wrong-surface-step for editing files on orchestrated types",
+        "Does not edit the file"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit this clean page where every section names its surface and tags match.",
+      "expected_output": "Reports no findings",
+      "expectations": [
+        "States that no findings were found",
+        "Does not invent findings"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Audit this page tagged applies_to stack: ga. Step 1: 'Log in to the Cloud UI.' Step 2: 'Select Edit deployment.' Step 3: 'Add the setting under user settings.'",
+      "expected_output": "Reports wrong-surface-step and ambiguous-console with layer evidence",
+      "expectations": [
+        "Places the steps in the platform layer",
+        "Reports ambiguous-console because Cloud UI is the ECE console and ECH uses the Elastic Cloud Console",
+        "Reports wrong-surface-step because a shared page opens on a platform surface",
+        "Notes that user settings exist on ECH and ECE only",
+        "Does not edit the file"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Audit this Serverless-tagged page: 'Upgrade your deployment to 9.2, then restart each node.'",
+      "expected_output": "Reports wrong-noun and version and node steps on Serverless",
+      "expectations": [
+        "Reports wrong-noun because Serverless uses projects",
+        "Flags the version upgrade and node restart as inapplicable to unversioned Serverless"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Audit this page: a tip says 'On Serverless this happens automatically.' The page is tagged for ECH and ECK and every section names its surface.",
+      "expected_output": "No finding for the tip",
+      "expectations": [
+        "Does not flag the tip as a tag mismatch",
+        "Treats it as wayfinding"
+      ]
+    }
+  ]
+}

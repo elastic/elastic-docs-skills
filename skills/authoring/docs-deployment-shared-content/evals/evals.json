@@ -1,0 +1,35 @@
+{
+  "skill_name": "deployment-shared-content",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm documenting how to set a cluster setting. On self-managed it is elasticsearch.yml, on ECK it is the CRD, on ECH it is the Cloud Console. How should I structure the page?",
+      "expected_output": "One central page: shared concept, then forked steps",
+      "expectations": [
+        "Classifies the case as same primitive, different config surface",
+        "Recommends shared concept followed by forked steps",
+        "Suggests applies-switch tabs for parallel steps",
+        "Defers tag syntax to docs-applies-to-tagging"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My shared tutorial lists 'Create an Elastic Cloud Hosted deployment' as a prerequisite. The task works on any deployment type. Fix it.",
+      "expected_output": "Flags the deployment-specific prerequisite and rewrites it agnostically",
+      "expectations": [
+        "Flags the prerequisite as scoped to the wrong surface",
+        "Suggests an agnostic prerequisite or a link to a central page"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Draft says 'On the Stack, audit logging is configured in the Cloud Console.' Is this right?",
+      "expected_output": "Flags stack conflation",
+      "expectations": [
+        "Flags the use of 'stack' for a single-surface behavior",
+        "Asks to name the surface",
+        "Notes that Serverless may lack audit logging and should be signaled"
+      ]
+    }
+  ]
+}
