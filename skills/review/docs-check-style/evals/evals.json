@@ -106,6 +106,27 @@
         "Does not flag 'What this means in practice:' as signposting",
         "Does not report a padded language finding for this snippet"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Check this docs snippet for style:\n\n\"You should set `xpack.security.enabled` to `true`. It is recommended that you back up your data first. You could use a filter to narrow the results.\"",
+      "expected_output": "Flags the modal verbs and the passive recommendation, and suggests clearer wording for each",
+      "expectations": [
+        "Flags 'You should set' as a modal verb used for an instruction and suggests a direct instruction",
+        "Flags 'It is recommended that you' as a passive recommendation and suggests a direct instruction",
+        "Flags 'You could use' as a modal verb used for an option and suggests clearer wording",
+        "Reports findings under voice and tone"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Check this docs snippet for style:\n\n\"After you restart the node, the request should return a `200` status code. You can authenticate with a password or an API key. We recommend API keys for automated scripts.\"",
+      "expected_output": "No modal verb findings: 'should' describes an expected outcome and 'we recommend' states a genuine preference",
+      "expectations": [
+        "Does not flag 'should' when it describes an expected outcome",
+        "Does not flag 'We recommend' when it states a preference rather than a requirement",
+        "Does not report a modal verb or recommendation finding for this snippet"
+      ]
     }
   ]
 }
