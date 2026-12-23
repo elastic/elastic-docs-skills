@@ -110,7 +110,7 @@ Write the drafts to `drafts.json`, using the schema in [references/posting.md](r
 - **P2:** reader-facing accuracy or clarity.
 - **P3:** outline and style.
 
-Select every draft you would post. Leave one off only when you're unsure it helps a reader, and say why in its "why" field.
+Select every correct draft, even when the gain is small: a consistency fix, a sentence that a sibling page shares, wording that is already clear enough, or a repeat that does no harm. The developer can take or leave a suggestion. Leave one off only when you doubt it's correct or it needs a choice from the user, and say why in its "why" field.
 
 When the drafts are complete, copy `drafts.json` to `drafts.initial.json` before the user sees them. Step 8 compares the posted reviews against this copy. If you revise the drafts after the user has seen them, copy again after each revision, so that step 8 shows the user's edits and not yours.
 
