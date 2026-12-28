@@ -19,6 +19,13 @@ Ask for outline changes one comment at a time, anchored on the heading that move
 
 Use these as starting points and adapt the anchor IDs to the page. Keep the page's existing anchor ID when you change a heading level, so links don't break.
 
+**Elastic access requirements.** Put them first under Prerequisites, one bullet per deployment type, Serverless first:
+
+- On {{serverless-full}}, a project feature tier (linked to project settings) that includes the products named in the page's availability sentence. Name the tiers that don't, after checking `config/serverless*.yml` on `main`.
+- On {{stack}} deployments or clusters, the subscription from the spec's `minimumLicense`, linked to the subscriptions page.
+
+Never write "or a serverless project", and don't use "license" for access to a feature.
+
 **Create sentence with arrows.** Anchor on the line with `>`:
 
 ```suggestion
