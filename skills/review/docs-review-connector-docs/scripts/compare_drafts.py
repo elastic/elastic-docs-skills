@@ -60,12 +60,25 @@ def flatten_summary(review):
 def live_review(repo, review, viewer):
     """Rebuild a review entry from the user's posted review on GitHub, or None if there is none."""
     n = review["number"]
-    posted = [r for r in own_reviews(repo, n, viewer) if r["state"] in EVENTS and r.get("commit_id", "").startswith(review["head"])]
+    # The per-review comments endpoint omits line numbers, so filter the PR's comment list instead.
+    pr_comments = gh_list(f"repos/{repo}/pulls/{n}/comments?per_page=100")
+
+    def comments_of(r):
+        return [c for c in pr_comments if c.get("pull_request_review_id") == r["id"]]
+
+    def holds_only_replies(r):
+        # GitHub wraps each thread reply in its own review with an empty body.
+        return r["state"] == "COMMENTED" and not r["body"] and all(c.get("in_reply_to_id") for c in comments_of(r))
+
+    posted = [
+        r
+        for r in own_reviews(repo, n, viewer)
+        if r["state"] in EVENTS and r.get("commit_id", "").startswith(review["head"]) and not holds_only_replies(r)
+    ]
     if not posted:
         return None
     r = posted[-1]
-    # The per-review comments endpoint omits line numbers, so filter the PR's comment list instead.
-    comments = [c for c in gh_list(f"repos/{repo}/pulls/{n}/comments?per_page=100") if c.get("pull_request_review_id") == r["id"]]
+    comments = comments_of(r)
     # Several comments can share a line, so keep every posted body per anchor.
     by_anchor = {}
     for c in comments:

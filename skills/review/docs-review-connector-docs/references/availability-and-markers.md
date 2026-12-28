@@ -37,7 +37,7 @@ On an Agent Builder-only connector, recommend `_(API only)_` on every `isTool: f
 Standard note, when the page has no explanation yet:
 
 ```markdown
-This connector is currently available in **Agent Builder** only. Actions marked _(API only)_ aren't available to agents yet. You can run them with the [Run a connector](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-actions-connector-id-execute) API.
+This connector is currently available in **Agent Builder** only. Actions marked _(API only)_ aren't available to agents yet. You can run them with the [Run a connector](https://www.elastic.co/docs/api/kibana/operation/operation-post-actions-connector-id-execute) API.
 ```
 
 If the page already explains the marker in its own words, keep the author's wording and only swap the marker.
